@@ -69,8 +69,7 @@ Next: [<next page title>](../<next-slug>/Summary.md)
 ```
 
 - `<next-slug>` is the last path segment of the next page the tutorial names. The English file links to `Summary.md`, the Persian file to `Summary.fa.md`, and the Persian label is always `بعدی:`.
-- If `tutorial/<next-slug>/` has no summaries yet, link the go.dev URL of that page for now, so no link is broken.
-- Back-fill: after writing a step, search the other steps' Next lines for this page's go.dev URL and re-point them to this step's summaries. This one-line edit is the only change a run makes outside its own step folder and the index.
+- Always use the in-repo path, even when `tutorial/<next-slug>/` does not exist yet; the link starts working once that step is added. Never link go.dev in the Next line.
 
 Extra rules for `Summary.fa.md`:
 
@@ -98,5 +97,5 @@ If `tutorial/<slug>/` already has summaries, rewrite them in place and keep ever
 
 ## 7. Finish
 
-- Check: both files exist, every relative link resolves, no Next line links to go.dev for a step that exists in `tutorial/`, the index has exactly one row for the slug, and `git status` shows no changes outside `tutorial/`.
+- Check: both files exist, every relative link resolves (except a Next line whose step is not added yet), no Next line links to go.dev, the index has exactly one row for the slug, and `git status` shows no changes outside `tutorial/`.
 - Do not commit. Report the two file paths and the index row.

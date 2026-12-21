@@ -275,4 +275,4 @@ flowchart TD
 - عملگر `:=` داخل تابع تعریف و مقداردهی می‌کند؛ تابع `fmt.Sprintf` متن قالب‌بندی‌شده را برمی‌گرداند.
 - دستورهای `go build` و `go vet` کتابخانه را بررسی می‌کنند؛ اجرا یک صدازننده می‌خواهد.
 
-بعدی: [Call your code from another module](https://go.dev/doc/tutorial/call-module-code)
+بعدی: [Call your code from another module](../call-module-code/Summary.fa.md)
