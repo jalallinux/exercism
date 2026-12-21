@@ -300,4 +300,4 @@ flowchart TD
 - دستور `go run .` کامپایل و اجرا می‌کند و `go build` فایل اجرایی به جا می‌گذارد.
 - دستور `go mod tidy` دو فایل `go.mod` و `go.sum` را با importهای کد هماهنگ نگه می‌دارد.
 
-قدم بعدی: [Create a Go module](https://go.dev/doc/tutorial/create-module)
+بعدی: [Create a Go module](../create-module/Summary.fa.md)

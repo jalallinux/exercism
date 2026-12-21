@@ -300,4 +300,4 @@ flowchart TD
 - `go run .` compiles and runs; `go build` leaves a binary.
 - `go mod tidy` keeps `go.mod` and `go.sum` in sync with your imports.
 
-Next: [Create a Go module](https://go.dev/doc/tutorial/create-module)
+Next: [Create a Go module](../create-module/Summary.md)
