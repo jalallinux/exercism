@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This repository is a place for practicing and learning the Go programming language. The repository root (`main.go` and `go.mod`) is a free scratch space for practice and experiments.
+This repository is a place for practicing and learning the Go programming language. Concept experiments live in `concepts`, official tutorial work in `tutorial`, and Exercism solutions in `solutions`.
 
 ## The `solutions` directory
 
@@ -26,8 +26,30 @@ solutions/go/two-fer/2/two_fer.go
 - `<iteration>`: the submission iteration number, starting at `1`. A new iteration gets a new directory; earlier iterations stay untouched.
 - `<exercise_name>.go`: the file name in snake_case.
 
+## The `tutorial` directory
+
+The `tutorial` directory holds practice files for the [official Go tutorials](https://go.dev/doc/tutorial/). Each tutorial gets its own directory with its own `go.mod`, as the tutorial instructs:
+
+```
+tutorial/<tutorial-slug>/go.mod
+tutorial/<tutorial-slug>/*.go
+```
+
+## The `concepts` directory
+
+The `concepts` directory holds small runnable experiments, one directory per Go concept. Every concept is a `package main` inside the single `concepts` module (`concepts/go.mod`), run from inside `concepts` with `go run ./<concept>`:
+
+```
+concepts/go.mod
+concepts/<concept>/<concept>.go
+```
+
+Example: `concepts/maps/maps.go`.
+
 ## Rules
 
+- The repository root holds no Go files (`go.mod`, `*.go`); keep it that way.
+
 - Unless the work is directly about an Exercism exercise, make no changes inside `solutions`: no creating, editing, moving, or deleting.
-- Scratch code, notes, tools, and anything that is not an Exercism exercise go outside `solutions`, in the repository root.
+- Scratch code, notes, tools, and anything that is not an Exercism exercise go outside `solutions`: concept experiments in `concepts`, tutorial work in `tutorial`.
 - Files in `solutions` are synced from Exercism through `[Sync Iteration] <track>/<exercise>/<iteration>` commits; do not bulk-format or rewrite them.

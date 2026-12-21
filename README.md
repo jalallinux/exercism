@@ -10,12 +10,18 @@ A personal space for practicing and learning Go.
   solutions/<track>/<exercise-slug>/<iteration>/<exercise_name>.go
   ```
 
-- The repository root (`main.go`, `go.mod`) is a scratch space for experiments.
+- `tutorial/` holds my practice files for the [official Go tutorials](https://go.dev/doc/tutorial/), one directory (and one Go module) per tutorial. See [tutorial/README.md](tutorial/README.md).
 
-## Running the scratch code
+- `concepts/` holds small runnable experiments, one directory per Go concept (`concepts/<concept>/<concept>.go`, `package main`). They share one module, `concepts/go.mod`.
+
+The repository root holds no Go files.
+
+## Running a concept
 
 ```bash
-go run .
+cd concepts && go run ./maps
 ```
 
-See [AGENTS.md](AGENTS.md) for the rules that apply to the `solutions` directory.
+## Rules
+
+See [AGENTS.md](AGENTS.md) for the structure and rules of each directory.
