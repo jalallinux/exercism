@@ -114,16 +114,16 @@ go vet ./...
 
 ## مفاهیم کلیدی
 
-| معنی | مفهوم |
+| ⁧معنی | ⁧مفهوم |
 | ---: | ---: |
-| هر پکیجی که اسمش `main` نباشد؛ فقط import می‌شود و اجرا نمی‌شود. | پکیج کتابخانه‌ای |
-| اسم ماژول و نشانی دانلود آن (`example.com/greetings`). | مسیر ماژول (Module path) |
-| اسمی که با حرف بزرگ شروع می‌شود و بیرون از پکیجش دیده می‌شود. | اسم exported |
-| اسمی که با حرف کوچک شروع می‌شود و فقط داخل پکیج خودش دیده می‌شود. | اسم unexported |
-| تعریف کوتاه متغیر: تعریف و مقداردهی با هم، با تشخیص خودکار نوع. فقط داخل تابع. | عملگر `:=` |
-| قالب‌بندی چند مقدار در یک رشته و برگرداندن آن. | تابع `fmt.Sprintf` |
-| نشانه‌ی قالب برای شکل پیش‌فرض یک مقدار. | نشانه‌ی `%v` |
-| کامنتی درست بالای یک تعریف که با اسم همان تعریف شروع می‌شود؛ `go doc` نشانش می‌دهد. | کامنت مستندات (Doc comment) |
+| ⁧هر پکیجی که اسمش `main` نباشد؛ فقط import می‌شود و اجرا نمی‌شود. | ⁧پکیج کتابخانه‌ای |
+| ⁧اسم ماژول و نشانی دانلود آن (`example.com/greetings`). | ⁧مسیر ماژول (Module path) |
+| ⁧اسمی که با حرف بزرگ شروع می‌شود و بیرون از پکیجش دیده می‌شود. | ⁧اسم exported |
+| ⁧اسمی که با حرف کوچک شروع می‌شود و فقط داخل پکیج خودش دیده می‌شود. | ⁧اسم unexported |
+| ⁧تعریف کوتاه متغیر: تعریف و مقداردهی با هم، با تشخیص خودکار نوع. فقط داخل تابع. | ⁧عملگر `:=` |
+| ⁧قالب‌بندی چند مقدار در یک رشته و برگرداندن آن. | ⁧تابع `fmt.Sprintf` |
+| ⁧نشانه‌ی قالب برای شکل پیش‌فرض یک مقدار. | ⁧نشانه‌ی `%v` |
+| ⁧کامنتی درست بالای یک تعریف که با اسم همان تعریف شروع می‌شود؛ `go doc` نشانش می‌دهد. | ⁧کامنت مستندات (Doc comment) |
 
 ## مثال‌های بیشتر
 
@@ -245,18 +245,18 @@ flowchart TD
 
 ## اشتباه‌های رایج
 
-| راه‌حل | علت | اشتباه یا پیام خطا |
+| ⁧راه‌حل | ⁧علت | ⁧اشتباه یا پیام خطا |
 | ---: | ---: | ---: |
-| با `go build` و `go vet` بررسی‌اش کن؛ اجرا فقط از راه یک پکیج `main`. | اجرای `go run .` روی کتابخانه. | خطای `package example.com/greetings is not a main package` |
-| مسیر را بده: `go mod init example.com/greetings`. | اجرای `go mod init` بدون ورودی. | خطای `go: cannot determine module path for source directory ... (outside GOPATH, module path must be specified)` |
-| کاری لازم نیست؛ اگر مسیر غلط است خود `go.mod` را ویرایش کن. | اجرای دوباره‌ی `go mod init`. | خطای `go: .../greetings/go.mod already exists` |
-| اسم را با حرف بزرگ شروع کن، یا یک تابع exported را صدا بزن. | پکیج دیگری یک اسم با حرف کوچک را صدا زده است. | خطای `name format not exported by package greetings` |
-| بیرون از تابع بنویس `var message = "Hi"`. | استفاده از `:=` در سطح پکیج. | خطای `syntax error: non-declaration statement outside function body` |
-| متغیر را استفاده کن یا حذفش کن. | متغیر محلی‌ای که هیچ‌جا خوانده نمی‌شود. | خطای `declared and not used: message` |
-| برای مقداردهی از `=` استفاده کن. | استفاده از `:=` روی متغیری که از قبل هست. | خطای `no new variables on left side of :=` |
-| خط `return message` را اضافه کن. | تابع قول `string` داده ولی چیزی برنمی‌گرداند. | خطای `missing return` |
-| هر پوشه فقط یک اسم پکیج. | دو اسم `package` متفاوت در یک پوشه. | خطای `found packages greetings (greetings.go) and hello (other.go)` |
-| از `%v` یا `%s` استفاده کن و `go vet` را اجرا کن. | نشانه‌ی قالب با نوع مقدار نمی‌خواند. دستور `go build` رد می‌شود و فقط `go vet` خبر می‌دهد. | خطای `fmt.Sprintf format %d has arg name of wrong type string` |
+| ⁧با `go build` و `go vet` بررسی‌اش کن؛ اجرا فقط از راه یک پکیج `main`. | ⁧اجرای `go run .` روی کتابخانه. | ⁧خطای `package example.com/greetings is not a main package` |
+| ⁧مسیر را بده: `go mod init example.com/greetings`. | ⁧اجرای `go mod init` بدون ورودی. | ⁧خطای `go: cannot determine module path for source directory ... (outside GOPATH, module path must be specified)` |
+| ⁧کاری لازم نیست؛ اگر مسیر غلط است خود `go.mod` را ویرایش کن. | ⁧اجرای دوباره‌ی `go mod init`. | ⁧خطای `go: .../greetings/go.mod already exists` |
+| ⁧اسم را با حرف بزرگ شروع کن، یا یک تابع exported را صدا بزن. | ⁧پکیج دیگری یک اسم با حرف کوچک را صدا زده است. | ⁧خطای `name format not exported by package greetings` |
+| ⁧بیرون از تابع بنویس `var message = "Hi"`. | ⁧استفاده از `:=` در سطح پکیج. | ⁧خطای `syntax error: non-declaration statement outside function body` |
+| ⁧متغیر را استفاده کن یا حذفش کن. | ⁧متغیر محلی‌ای که هیچ‌جا خوانده نمی‌شود. | ⁧خطای `declared and not used: message` |
+| ⁧برای مقداردهی از `=` استفاده کن. | ⁧استفاده از `:=` روی متغیری که از قبل هست. | ⁧خطای `no new variables on left side of :=` |
+| ⁧خط `return message` را اضافه کن. | ⁧تابع قول `string` داده ولی چیزی برنمی‌گرداند. | ⁧خطای `missing return` |
+| ⁧هر پوشه فقط یک اسم پکیج. | ⁧دو اسم `package` متفاوت در یک پوشه. | ⁧خطای `found packages greetings (greetings.go) and hello (other.go)` |
+| ⁧از `%v` یا `%s` استفاده کن و `go vet` را اجرا کن. | ⁧نشانه‌ی قالب با نوع مقدار نمی‌خواند. دستور `go build` رد می‌شود و فقط `go vet` خبر می‌دهد. | ⁧خطای `fmt.Sprintf format %d has arg name of wrong type string` |
 
 ## در کار واقعی بک‌اند
 

@@ -156,16 +156,16 @@ Don't communicate by sharing memory, share memory by communicating.
 
 ## مفاهیم کلیدی
 
-| معنی | مفهوم |
+| ⁧معنی | ⁧مفهوم |
 | ---: | ---: |
-| درختی از پوشه‌ها با یک `go.mod`؛ واحدی که نسخه می‌گیرد و دانلود می‌شود. | ماژول (Module) |
-| اسم ماژول (`example/hello`)؛ پیشوند همه‌ی مسیرهای import داخل آن. | مسیر ماژول (Module path) |
-| یک پوشه از فایل‌های `.go` که اسم `package` یکسان دارند. | پکیج (Package) |
-| پکیجی که به فایل اجرایی تبدیل می‌شود و باید `func main()` داشته باشد. | پکیج `package main` |
-| مسیر ماژول، نسخه‌ی Go و نسخه‌ی وابستگی‌های لازم. | فایل `go.mod` |
-| مقدار checksum هر ماژول دانلودشده، تا یک دانلود نتواند بی‌صدا عوض شود. | فایل `go.sum` |
-| کامپایل و اجرای پکیج پوشه‌ی فعلی. | دستور `go run .` |
-| یکی‌کردن `go.mod` و `go.sum` با importهای کد: کم‌ها اضافه و بی‌مصرف‌ها حذف می‌شوند. | دستور `go mod tidy` |
+| ⁧درختی از پوشه‌ها با یک `go.mod`؛ واحدی که نسخه می‌گیرد و دانلود می‌شود. | ⁧ماژول (Module) |
+| ⁧اسم ماژول (`example/hello`)؛ پیشوند همه‌ی مسیرهای import داخل آن. | ⁧مسیر ماژول (Module path) |
+| ⁧یک پوشه از فایل‌های `.go` که اسم `package` یکسان دارند. | ⁧پکیج (Package) |
+| ⁧پکیجی که به فایل اجرایی تبدیل می‌شود و باید `func main()` داشته باشد. | ⁧پکیج `package main` |
+| ⁧مسیر ماژول، نسخه‌ی Go و نسخه‌ی وابستگی‌های لازم. | ⁧فایل `go.mod` |
+| ⁧مقدار checksum هر ماژول دانلودشده، تا یک دانلود نتواند بی‌صدا عوض شود. | ⁧فایل `go.sum` |
+| ⁧کامپایل و اجرای پکیج پوشه‌ی فعلی. | ⁧دستور `go run .` |
+| ⁧یکی‌کردن `go.mod` و `go.sum` با importهای کد: کم‌ها اضافه و بی‌مصرف‌ها حذف می‌شوند. | ⁧دستور `go mod tidy` |
 
 ## مثال‌های بیشتر
 
@@ -277,13 +277,13 @@ flowchart TD
 
 ## اشتباه‌های رایج
 
-| راه‌حل | علت | پیام خطا |
+| ⁧راه‌حل | ⁧علت | ⁧پیام خطا |
 | ---: | ---: | ---: |
-| اول `go mod init <path>` را بزن، یا با `cd` وارد پوشه‌ی ماژول شو. | دستور `go run .` بیرون از یک ماژول اجرا شده است. | خطای `go: go.mod file not found in current directory or any parent directory` |
-| دستور `go mod tidy` را اجرا کن. | خط import در کد هست ولی در `go.mod` نیست. | خطای `no required module provides package rsc.io/quote` |
-| خط import را بردار، یا از آن استفاده کن. | در Go، import بی‌مصرف خطای کامپایل است، نه هشدار. | خطای `"os" imported and not used` |
-| خط اول را `package main` بگذار. | فایل با اسم پکیج دیگری شروع شده، مثل `package hello`. | خطای `package example/hello is not a main package` |
-| تابع `func main()` را با حرف کوچک تعریف کن. | تابع `main` نیست یا غلط نوشته شده، مثل `func Main()`. | خطای `function main is undeclared in the main package` |
+| ⁧اول `go mod init <path>` را بزن، یا با `cd` وارد پوشه‌ی ماژول شو. | ⁧دستور `go run .` بیرون از یک ماژول اجرا شده است. | ⁧خطای `go: go.mod file not found in current directory or any parent directory` |
+| ⁧دستور `go mod tidy` را اجرا کن. | ⁧خط import در کد هست ولی در `go.mod` نیست. | ⁧خطای `no required module provides package rsc.io/quote` |
+| ⁧خط import را بردار، یا از آن استفاده کن. | ⁧در Go، import بی‌مصرف خطای کامپایل است، نه هشدار. | ⁧خطای `"os" imported and not used` |
+| ⁧خط اول را `package main` بگذار. | ⁧فایل با اسم پکیج دیگری شروع شده، مثل `package hello`. | ⁧خطای `package example/hello is not a main package` |
+| ⁧تابع `func main()` را با حرف کوچک تعریف کن. | ⁧تابع `main` نیست یا غلط نوشته شده، مثل `func Main()`. | ⁧خطای `function main is undeclared in the main package` |
 
 ## در کار واقعی بک‌اند
 

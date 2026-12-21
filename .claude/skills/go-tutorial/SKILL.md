@@ -67,6 +67,7 @@ Extra rules for `Summary.fa.md`:
 - The first word of every paragraph, heading, list item and table cell is Persian. Never start a line with an English word, a Latin digit, code or an emoji; put a Persian word first (`دستور`, `فایل`, `تابع`, `مفهوم`, `گام`).
 - Code, commands, file names, identifiers and error messages stay in English, unchanged.
 - Tables: right-align every column (`---:`) and write the columns right to left, so the logical first column is the last one in the source.
+- After writing or editing a `Summary.fa.md`, run `.claude/skills/go-tutorial/rtl-tables.sh`. Renderers give table cells no automatic direction, so a Persian first word is not enough there; the script starts every cell with an invisible U+2067 (RLI). Never use HTML (`dir="rtl"`) for this.
 - Comments inside code blocks stay in English, so both files share identical, verified code.
 
 ## 5. Update the index

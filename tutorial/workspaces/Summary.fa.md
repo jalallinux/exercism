@@ -247,16 +247,16 @@ go: golang.org/x/example/hello@v0.1.0: invalid version: unknown revision hello/v
 
 ## مفاهیم کلیدی
 
-| معنی | مفهوم |
+| ⁧معنی | ⁧مفهوم |
 | ---: | ---: |
-| مجموعه‌ای از ماژول‌های محلی که دستور `go` آن‌ها را با هم build می‌کند. | مفهوم Workspace |
-| فایلی که فهرست آن ماژول‌ها را نگه می‌دارد. با بالا رفتن از پوشه‌ی فعلی پیدا می‌شود. | فایل `go.work` |
-| افزودن یک پوشه‌ی ماژول به workspace به‌عنوان ماژول اصلی. | دستورالعمل `use` |
-| ماژولی که کدش را خودت build می‌کنی، در برابر وابستگی دانلودشده. | ماژول اصلی (Main module) |
-| پوشه‌ی فقط‌خواندنی (`~/go/pkg/mod`) که وابستگی‌های دانلودشده در آن است. | پوشه‌ی Module cache |
-| متغیر محیطی: مسیر `go.work` فعال؛ مقدار `off` حالت workspace را خاموش می‌کند. | متغیر `GOWORK` |
-| چک‌سام وابستگی‌هایی از workspace که در `go.sum` هیچ ماژولی نیستند. | فایل `go.work.sum` |
-| روش قدیمی‌تر برای وصل‌کردن یک وابستگی به پوشه‌ی محلی؛ در `go.mod` یا `go.work` نوشته می‌شود. | دستورالعمل `replace` |
+| ⁧مجموعه‌ای از ماژول‌های محلی که دستور `go` آن‌ها را با هم build می‌کند. | ⁧مفهوم Workspace |
+| ⁧فایلی که فهرست آن ماژول‌ها را نگه می‌دارد. با بالا رفتن از پوشه‌ی فعلی پیدا می‌شود. | ⁧فایل `go.work` |
+| ⁧افزودن یک پوشه‌ی ماژول به workspace به‌عنوان ماژول اصلی. | ⁧دستورالعمل `use` |
+| ⁧ماژولی که کدش را خودت build می‌کنی، در برابر وابستگی دانلودشده. | ⁧ماژول اصلی (Main module) |
+| ⁧پوشه‌ی فقط‌خواندنی (`~/go/pkg/mod`) که وابستگی‌های دانلودشده در آن است. | ⁧پوشه‌ی Module cache |
+| ⁧متغیر محیطی: مسیر `go.work` فعال؛ مقدار `off` حالت workspace را خاموش می‌کند. | ⁧متغیر `GOWORK` |
+| ⁧چک‌سام وابستگی‌هایی از workspace که در `go.sum` هیچ ماژولی نیستند. | ⁧فایل `go.work.sum` |
+| ⁧روش قدیمی‌تر برای وصل‌کردن یک وابستگی به پوشه‌ی محلی؛ در `go.mod` یا `go.work` نوشته می‌شود. | ⁧دستورالعمل `replace` |
 
 ## مثال‌های بیشتر
 
@@ -370,17 +370,17 @@ sequenceDiagram
 
 ## اشتباه‌های رایج
 
-| راه‌حل | علت | اشتباه یا پیام خطا |
+| ⁧راه‌حل | ⁧علت | ⁧اشتباه یا پیام خطا |
 | ---: | ---: | ---: |
-| دستور `go work init ./hello` را اجرا کن؛ `go mod tidy` را داخل پوشه‌ی خود ماژول بزن. | اجرای `go run ./hello` در پوشه‌ی workspace قبل از ساخته‌شدن `go.work` (یا با `GOWORK=off`). دستور `go mod tidy` هم همان‌جا همین پیام را می‌دهد، چون فقط روی یک ماژول کار می‌کند. | خطای `go: go.mod file not found in current directory or any parent directory; see 'go help modules'` |
-| ماژول‌ها را با `go work use <dir>` اضافه کن. | اجرای دوباره‌ی `go work init`. | خطای `go: .../workspace/go.work already exists` |
-| همان دستور `go work use` پیشنهادی را اجرا کن. | ساختن ماژولی که زیر پوشه‌ی workspace است ولی در فهرست نیست. | خطای `directory example/hello is contained in a module that is not one of the workspace modules listed in go.work. You can add the module to the workspace using: go work use example/hello` |
-| اسم ماژول‌ها را بده: `go build ./hello/... ./example/hello/...`. | اجرای `go build ./...` در ریشه‌ی workspace. خود ریشه داخل هیچ ماژولی نیست. | خطای `pattern ./...: directory prefix . does not contain modules listed in go.work or their selected dependencies` |
-| موقع توسعه داخل workspace بساز؛ برای بقیه کتابخانه را release کن و `go get` بزن. | ساختن بدون workspace، که نسخه‌ی دانلودشده را به کار می‌برد. | خطای `undefined: reverse.Int` |
-| مسیر را درست کن، یا با `go work use -r .` ورودی‌های مرده را پاک کن. | پوشه‌ای که در `go.work` ثبت شده جابه‌جا یا حذف شده است. | خطای `go: cannot load module example/hello listed in go.work file: open example/hello/go.mod: no such file or directory` |
-| مسیر را بررسی کن؛ نسبت به جایی است که دستور را اجرا می‌کنی. | اجرای `go work use` روی پوشه‌ای که وجود ندارد. | خطای `go: directory missing does not exist` |
-| دستور `go work use` را بدون ورودی اجرا کن؛ خط نسخه را بالا می‌برد. | خط `go` در `go.work` قدیمی‌تر از خط `go` یکی از ماژول‌هاست. | خطای `go: module hello listed in go.work file requires go >= 1.27.4, but go.work lists go 1.10; to download and use go 1.27.4: go work use` |
-| اول release را تگ بزن و push کن. اسم تگ برای ماژولی که در زیرپوشه است این شکلی است: `hello/v0.1.0`. | اجرای `go get` برای تگی که هنوز push نشده است. | خطای `go: golang.org/x/example/hello@v0.1.0: invalid version: unknown revision hello/v0.1.0` |
+| ⁧دستور `go work init ./hello` را اجرا کن؛ `go mod tidy` را داخل پوشه‌ی خود ماژول بزن. | ⁧اجرای `go run ./hello` در پوشه‌ی workspace قبل از ساخته‌شدن `go.work` (یا با `GOWORK=off`). دستور `go mod tidy` هم همان‌جا همین پیام را می‌دهد، چون فقط روی یک ماژول کار می‌کند. | ⁧خطای `go: go.mod file not found in current directory or any parent directory; see 'go help modules'` |
+| ⁧ماژول‌ها را با `go work use <dir>` اضافه کن. | ⁧اجرای دوباره‌ی `go work init`. | ⁧خطای `go: .../workspace/go.work already exists` |
+| ⁧همان دستور `go work use` پیشنهادی را اجرا کن. | ⁧ساختن ماژولی که زیر پوشه‌ی workspace است ولی در فهرست نیست. | ⁧خطای `directory example/hello is contained in a module that is not one of the workspace modules listed in go.work. You can add the module to the workspace using: go work use example/hello` |
+| ⁧اسم ماژول‌ها را بده: `go build ./hello/... ./example/hello/...`. | ⁧اجرای `go build ./...` در ریشه‌ی workspace. خود ریشه داخل هیچ ماژولی نیست. | ⁧خطای `pattern ./...: directory prefix . does not contain modules listed in go.work or their selected dependencies` |
+| ⁧موقع توسعه داخل workspace بساز؛ برای بقیه کتابخانه را release کن و `go get` بزن. | ⁧ساختن بدون workspace، که نسخه‌ی دانلودشده را به کار می‌برد. | ⁧خطای `undefined: reverse.Int` |
+| ⁧مسیر را درست کن، یا با `go work use -r .` ورودی‌های مرده را پاک کن. | ⁧پوشه‌ای که در `go.work` ثبت شده جابه‌جا یا حذف شده است. | ⁧خطای `go: cannot load module example/hello listed in go.work file: open example/hello/go.mod: no such file or directory` |
+| ⁧مسیر را بررسی کن؛ نسبت به جایی است که دستور را اجرا می‌کنی. | ⁧اجرای `go work use` روی پوشه‌ای که وجود ندارد. | ⁧خطای `go: directory missing does not exist` |
+| ⁧دستور `go work use` را بدون ورودی اجرا کن؛ خط نسخه را بالا می‌برد. | ⁧خط `go` در `go.work` قدیمی‌تر از خط `go` یکی از ماژول‌هاست. | ⁧خطای `go: module hello listed in go.work file requires go >= 1.27.4, but go.work lists go 1.10; to download and use go 1.27.4: go work use` |
+| ⁧اول release را تگ بزن و push کن. اسم تگ برای ماژولی که در زیرپوشه است این شکلی است: `hello/v0.1.0`. | ⁧اجرای `go get` برای تگی که هنوز push نشده است. | ⁧خطای `go: golang.org/x/example/hello@v0.1.0: invalid version: unknown revision hello/v0.1.0` |
 
 ## در کار واقعی بک‌اند
 
