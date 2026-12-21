@@ -10,7 +10,7 @@ A personal space for practicing and learning Go.
   solutions/<track>/<exercise-slug>/<iteration>/<exercise_name>.go
   ```
 
-- `tutorial/` holds my practice files for the [official Go tutorials](https://go.dev/doc/tutorial/), one directory (and one Go module) per tutorial. See [tutorial/README.md](tutorial/README.md).
+- `tutorial/` holds my practice files for the [official Go tutorials](https://go.dev/doc/tutorial/): one folder per tutorial page, with an English and a Persian summary next to the practice code. Steps are added with the `go-tutorial` skill; the index is in [tutorial/README.md](tutorial/README.md).
 
 - `concepts/` holds small runnable experiments, one directory per Go concept (`concepts/<concept>/<concept>.go`, `package main`). They share one module, `concepts/go.mod`.
 

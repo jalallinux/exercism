@@ -28,12 +28,18 @@ solutions/go/two-fer/2/two_fer.go
 
 ## The `tutorial` directory
 
-The `tutorial` directory holds practice files for the [official Go tutorials](https://go.dev/doc/tutorial/). Each tutorial gets its own directory with its own `go.mod`, as the tutorial instructs:
+The `tutorial` directory follows the [official Go tutorials](https://go.dev/doc/tutorial/). Each page of the tutorial is one step folder, named after the last segment of the page URL:
 
 ```
-tutorial/<tutorial-slug>/go.mod
-tutorial/<tutorial-slug>/*.go
+tutorial/README.md                      index of all steps
+tutorial/<slug>/Summary.md              English summary of the page
+tutorial/<slug>/Summary.fa.md           Persian summary of the page
+tutorial/<slug>/go.mod, *.go            practice code, written by hand
 ```
+
+- Add or refresh a step only through the `go-tutorial` skill (`.claude/skills/go-tutorial/SKILL.md`), one page per run.
+- Every step folder has both summaries and exactly one row in the `tutorial/README.md` index.
+- The practice code is the owner's own work; do not write or change it unless asked.
 
 ## The `concepts` directory
 

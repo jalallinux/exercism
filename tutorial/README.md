@@ -1,18 +1,19 @@
 # tutorial
 
-Practice files for the official Go tutorials: <https://go.dev/doc/tutorial/>
+My walk through the official Go tutorials: <https://go.dev/doc/tutorial/>
 
-One directory per tutorial, each with its own `go.mod`, exactly as the tutorial instructs:
+Each step is one folder, named after the last part of its page URL. It holds an English and a Persian summary of the page, next to my own practice code for that step:
 
 ```
-tutorial/<tutorial-slug>/go.mod
-tutorial/<tutorial-slug>/*.go
+tutorial/<slug>/Summary.md
+tutorial/<slug>/Summary.fa.md
+tutorial/<slug>/go.mod, *.go
 ```
 
-Example, for "Getting started":
+A step is added with the `go-tutorial` skill: `/go-tutorial <page url>`.
 
-```bash
-mkdir tutorial/hello && cd tutorial/hello
-go mod init example/hello
-go run .
-```
+## Index
+
+| # | Tutorial | English | فارسی |
+| --- | --- | --- | --- |
+| 1 | [Tutorial: Get started with Go](https://go.dev/doc/tutorial/getting-started) | [Summary.md](getting-started/Summary.md) | [Summary.fa.md](getting-started/Summary.fa.md) |
