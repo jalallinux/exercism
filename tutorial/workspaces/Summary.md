@@ -400,3 +400,5 @@ sequenceDiagram
 - Shipping still needs a tagged release and a `go get` of that tag.
 
 The page names no next tutorial. Reference for everything else: <https://go.dev/ref/mod#workspaces>
+
+Previous: [Create a Go module](../create-module/Summary.md)

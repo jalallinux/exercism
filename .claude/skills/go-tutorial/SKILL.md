@@ -59,17 +59,17 @@ Sections, in this order:
 | 9 | How it works | One more `mermaid` diagram where it helps (sequence, module/package graph, state) |
 | 10 | Common mistakes | Table: mistake or error message, cause, fix |
 | 11 | In real backend work | Short notes from the `senior-backend` point of view |
-| 12 | Recap | 3-5 bullets, then the Next line (below) if the tutorial names a next page |
+| 12 | Recap | 3-5 bullets. Do not write a "next page" link here; the navigation line (below) is generated |
 
-The Next line is the last line of the file and points at the next step inside this repository, not at go.dev:
+The last line of every summary is a navigation line to the neighbouring steps in this repository:
 
 ```
-Next: [<next page title>](../<next-slug>/Summary.md)
-بعدی: [<next page title>](../<next-slug>/Summary.fa.md)
+Previous: [<title>](../<slug>/Summary.md) · Next: [<title>](../<slug>/Summary.md)
+قبلی: [<title>](../<slug>/Summary.fa.md) · بعدی: [<title>](../<slug>/Summary.fa.md)
 ```
 
-- `<next-slug>` is the last path segment of the next page the tutorial names. The English file links to `Summary.md`, the Persian file to `Summary.fa.md`, and the Persian label is always `بعدی:`.
-- Always use the in-repo path, even when `tutorial/<next-slug>/` does not exist yet; the link starts working once that step is added. Never link go.dev in the Next line.
+- Previous and next follow the row order of the index in `tutorial/README.md`, not the page the go.dev tutorial names as next. The first step has no Previous, the last has no Next.
+- Never write this line by hand. After updating the index (section 5), run `.claude/skills/go-tutorial/nav.sh`: it rewrites the line in every step, so the neighbours of a new step are fixed too. Those one-line edits are the only change a run makes outside its own step folder and the index.
 
 Extra rules for `Summary.fa.md`:
 
@@ -97,5 +97,5 @@ If `tutorial/<slug>/` already has summaries, rewrite them in place and keep ever
 
 ## 7. Finish
 
-- Check: both files exist, every relative link resolves (except a Next line whose step is not added yet), no Next line links to go.dev, the index has exactly one row for the slug, and `git status` shows no changes outside `tutorial/`.
+- Check: both files exist, every relative link resolves, `nav.sh` has run after the index update, the index has exactly one row for the slug, and `git status` shows no changes outside `tutorial/`.
 - Do not commit. Report the two file paths and the index row.

@@ -400,3 +400,5 @@ sequenceDiagram
 - انتشار هنوز به یک release تگ‌خورده و `go get` همان تگ نیاز دارد.
 
 صفحه آموزش بعدی‌ای معرفی نمی‌کند. مرجع بقیه‌ی جزئیات: <https://go.dev/ref/mod#workspaces>
+
+قبلی: [Create a Go module](../create-module/Summary.fa.md)

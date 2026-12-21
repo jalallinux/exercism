@@ -275,4 +275,4 @@ flowchart TD
 - `:=` declares and assigns inside a function; `fmt.Sprintf` returns formatted text.
 - `go build` and `go vet` check a library; running it needs a caller.
 
-Next: [Call your code from another module](../call-module-code/Summary.md)
+Previous: [Get started with Go](../getting-started/Summary.md) · Next: [Getting started with multi-module workspaces](../workspaces/Summary.md)
