@@ -17,3 +17,4 @@ A step is added with the `go-tutorial` skill: `/go-tutorial <page url>`.
 | # | Tutorial | English | فارسی |
 | --- | --- | --- | --- |
 | 1 | [Tutorial: Get started with Go](https://go.dev/doc/tutorial/getting-started) | [Summary.md](getting-started/Summary.md) | [Summary.fa.md](getting-started/Summary.fa.md) |
+| 2 | [Tutorial: Create a Go module](https://go.dev/doc/tutorial/create-module) | [Summary.md](create-module/Summary.md) | [Summary.fa.md](create-module/Summary.fa.md) |
