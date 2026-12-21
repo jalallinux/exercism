@@ -6,6 +6,10 @@
       "headers": {
         "Authorization": "Bearer YOUR_API_KEY"
       }
+    },
+    "go": {
+      "command": "gopls",
+      "args": ["mcp"]
     }
   }
 }
